@@ -96,9 +96,10 @@ export async function saveSubscriptions(subscriptions) {
 }
 
 export function checkPin(req) {
-  const pin = process.env.EDIT_PIN;
-  if (!pin) return true; // sem PIN configurado, edição liberada
-  return req.headers['x-edit-pin'] === pin;
+  // Temporário: edição sem PIN até a migração completa para contas de
+  // usuário (Neon + login por convite). Restaurar a verificação do
+  // EDIT_PIN aqui se for preciso voltar atrás antes da migração.
+  return true;
 }
 
 let vapidReady = false;
