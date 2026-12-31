@@ -1,0 +1,1 @@
+{"dependencies":{"@vercel/blob":"^2.0.0","web-push":"^3.6.7"},"description":"Painel de Louvores — PWA com escalas semanais por conjunto e notificações push","engines":{"node":">=20"},"name":"painel-de-louvores","private":true,"scripts":{"build":"node scripts/make-icons.mjs","dev":"npx serve public"},"type":"module","version":"1.0.0"}
