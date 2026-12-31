@@ -6,6 +6,8 @@ let state = null;
 let config = { vapidPublicKey: null, pinRequired: false };
 let editMode = false;
 let weekOffset = 0;
+const VIEWS = ['proximo', 'semana', 'repertorio', 'avisos'];
+let currentView = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'proximo';
 let saveTimer = null;
 let deferredInstall = null;
 
@@ -291,8 +293,7 @@ function render() {
     })
     .join('');
 
-  app.innerHTML = `
-    ${heroHTML}
+  const semanaHTML = `
     <section id="semana">
       <h2 class="section-title">Escalas da semana</h2>
       <div class="chips" aria-label="Ordem dos conjuntos">${ordemChips}</div>
@@ -304,18 +305,53 @@ function render() {
       ${weekOffset !== 0 ? '<div class="toolbar"><button class="btn btn-small" data-action="week-today">Voltar para esta semana</button></div>' : ''}
       ${editToolbar}
       ${cultos.map(cultoCardHTML).join('') || '<p class="empty">Nenhum culto nesta semana.</p>'}
-    </section>
+    </section>`;
+  const repertorioHTML = `
     <section id="repertorio">
       <h2 class="section-title">Repertório</h2>
       <div class="card">${repertorio}</div>
-    </section>
+    </section>`;
+  const avisosHTML = `
     <section id="avisos">
       <h2 class="section-title">Notificações</h2>
       <div class="card" id="pushCard">${pushCardHTML()}</div>
     </section>`;
 
+  const telas = {
+    proximo: heroHTML || '<section id="proximo"><p class="empty">Nenhum culto próximo encontrado.</p></section>',
+    semana: semanaHTML,
+    repertorio: repertorioHTML,
+    avisos: avisosHTML,
+  };
+  app.innerHTML = telas[currentView] || telas.proximo;
+  document.querySelectorAll('.bottomnav a').forEach((a) => {
+    const ativa = a.dataset.view === currentView;
+    a.classList.toggle('active', ativa);
+    if (ativa) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+
   $('#editToggle').textContent = editMode ? 'Concluir' : 'Editar';
 }
+
+// ---------- Navegação por telas (uma por vez) ----------
+function irPara(view) {
+  if (!VIEWS.includes(view)) view = 'proximo';
+  currentView = view;
+  if (location.hash !== '#' + view) history.replaceState(null, '', '#' + view);
+  render();
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll('.bottomnav a').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    irPara(a.dataset.view);
+  });
+});
+window.addEventListener('hashchange', () => {
+  const view = location.hash.slice(1);
+  if (VIEWS.includes(view) && view !== currentView) irPara(view);
+});
 
 // ---------- Modal ----------
 function openModal(html) {
