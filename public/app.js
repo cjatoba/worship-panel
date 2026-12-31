@@ -14,6 +14,26 @@ const DIAS_CURTO = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const CULTOS_REGULARES = [1, 3, 5, 0]; // segunda, quarta, sexta, domingo
 
+
+const svgIcon = (paths) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICON = {
+  play: svgIcon('<polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/>'),
+  music: svgIcon('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
+  pencil: svgIcon('<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>'),
+  trash: svgIcon('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'),
+  chevronUp: svgIcon('<path d="m18 15-6-6-6 6"/>'),
+  chevronDown: svgIcon('<path d="m6 9 6 6 6-6"/>'),
+  chevronLeft: svgIcon('<path d="m15 18-6-6 6-6"/>'),
+  chevronRight: svgIcon('<path d="m9 18 6-6-6-6"/>'),
+  plus: svgIcon('<path d="M12 5v14"/><path d="M5 12h14"/>'),
+  contact: svgIcon('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>'),
+  copy: svgIcon('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+  share: svgIcon('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>'),
+  whatsapp:
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>',
+};
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2));
 
@@ -131,21 +151,21 @@ function louvorHTML(item, conjunto, index, cultoCtx) {
   const l = louvorById(item.louvorId);
   if (!l) return '';
   const yt = l.youtubeUrl
-    ? `<a class="linkbtn yt" href="${esc(l.youtubeUrl)}" target="_blank" rel="noopener">▶ YouTube</a>`
+    ? `<a class="linkbtn yt" href="${esc(l.youtubeUrl)}" target="_blank" rel="noopener">${ICON.play}YouTube</a>`
     : editMode
       ? `<button class="linkbtn yt" data-action="edit-louvor" data-id="${l.id}">+ YouTube</button>`
       : '';
   const cc = l.cifraUrl
-    ? `<a class="linkbtn cc" href="${esc(l.cifraUrl)}" target="_blank" rel="noopener">🎸 Cifra Club</a>`
+    ? `<a class="linkbtn cc" href="${esc(l.cifraUrl)}" target="_blank" rel="noopener">${ICON.music}Cifra Club</a>`
     : editMode
       ? `<button class="linkbtn cc" data-action="edit-louvor" data-id="${l.id}">+ Cifra Club</button>`
       : '';
   const tools = editMode && cultoCtx
     ? `<div class="edit-tools">
-         <button class="iconbtn" title="Subir" data-action="move-up" data-escala="${item.id}">↑</button>
-         <button class="iconbtn" title="Descer" data-action="move-down" data-escala="${item.id}">↓</button>
-         <button class="iconbtn" title="Editar louvor" data-action="edit-louvor" data-id="${l.id}">✏️</button>
-         <button class="iconbtn" title="Tirar da escala" data-action="remove-escala" data-escala="${item.id}">🗑️</button>
+         <button class="iconbtn" title="Subir" aria-label="Subir" data-action="move-up" data-escala="${item.id}">${ICON.chevronUp}</button>
+         <button class="iconbtn" title="Descer" aria-label="Descer" data-action="move-down" data-escala="${item.id}">${ICON.chevronDown}</button>
+         <button class="iconbtn" title="Editar louvor" aria-label="Editar louvor" data-action="edit-louvor" data-id="${l.id}">${ICON.pencil}</button>
+         <button class="iconbtn" title="Tirar da escala" aria-label="Tirar da escala" data-action="remove-escala" data-escala="${item.id}">${ICON.trash}</button>
        </div>`
     : '';
   return `
@@ -170,12 +190,12 @@ function conjuntoAreasHTML(data, culto, { mostrarVazios = false } = {}) {
     html += `
       <div class="conjunto-area" style="--cor:${esc(conjunto.cor)}">
         <div class="conjunto-head">
-          <div class="icone">${esc(conjunto.icone)}</div>
+          <span class="dot" aria-hidden="true"></span>
           <h4>${esc(conjunto.nome)}</h4>
           <span class="count">${doConjunto.length ? doConjunto.length + (doConjunto.length === 1 ? ' louvor' : ' louvores') : 'sem louvores'}</span>
         </div>
         ${doConjunto.map((item, i) => louvorHTML(item, conjunto, i, { data, culto })).join('')}
-        ${editMode ? `<button class="btn btn-small" style="margin-top:10px" data-action="add-to-culto" data-data="${data}" data-culto="${culto}" data-conjunto="${conjunto.id}">+ Adicionar louvor</button>` : ''}
+        ${editMode ? `<div class="add-row"><button class="btn btn-small" data-action="add-to-culto" data-data="${data}" data-culto="${culto}" data-conjunto="${conjunto.id}">+ Adicionar louvor</button></div>` : ''}
       </div>`;
   }
   if (!itens.length && !editMode) {
@@ -189,7 +209,7 @@ function cultoCardHTML(c) {
   const badges = [
     hoje ? '<span class="badge badge-hoje">Hoje</span>' : '',
     c.culto === 'especial' ? '<span class="badge">Culto especial</span>' : '',
-    c.santaCeia ? '<span class="badge badge-ceia">🍞 Santa Ceia</span>' : '',
+    c.santaCeia ? '<span class="badge">Santa Ceia</span>' : '',
   ].join(' ');
   let extra = '';
   if (editMode) {
@@ -199,7 +219,7 @@ function cultoCardHTML(c) {
       botoes.push(
         state.sabadosCeia.includes(c.data)
           ? `<button class="btn btn-small" data-action="toggle-ceia" data-data="${c.data}">Desmarcar Santa Ceia</button>`
-          : `<button class="btn btn-small" data-action="toggle-ceia" data-data="${c.data}">🍞 Marcar Santa Ceia</button>`,
+          : `<button class="btn btn-small" data-action="toggle-ceia" data-data="${c.data}">Marcar Santa Ceia</button>`,
       );
     }
     if (c.culto === 'especial') {
@@ -228,7 +248,7 @@ function render() {
   const weekEnd = addDays(weekStart, 6);
   const prox = proximoCulto();
   const ordemChips = conjuntosOrdenados()
-    .map((c) => `<span class="chip" style="--cor:${esc(c.cor)}">${esc(c.icone)} ${esc(c.nome)}</span>`)
+    .map((c) => `<span class="chip" style="--cor:${esc(c.cor)}"><span class="dot"></span>${esc(c.nome)}</span>`)
     .join('');
 
   const heroHTML = prox
@@ -236,7 +256,7 @@ function render() {
          <div class="hero">
            <div class="kicker">${prox.data === hojeISO() ? 'Próximo culto · Hoje' : 'Próximo culto'}</div>
            <h2>${esc(prox.titulo)}</h2>
-           <p class="when">${fmtData(prox.data)}${prox.santaCeia ? ' · 🍞 Santa Ceia' : ''}</p>
+           <p class="when">${fmtData(prox.data)}${prox.santaCeia ? ' · Santa Ceia' : ''}</p>
            ${conjuntoAreasHTML(prox.data, prox.culto, { mostrarVazios: editMode })}
          </div>
        </section>`
@@ -248,10 +268,10 @@ function render() {
 
   const editToolbar = editMode
     ? `<div class="toolbar">
-         <button class="btn btn-small" data-action="new-especial">✨ Novo culto especial</button>
-         <button class="btn btn-small" data-action="copy-prev-week">📋 Copiar escala da semana anterior</button>
-         <button class="btn btn-small" data-action="notify-team">📣 Avisar equipe</button>
-         <button class="btn btn-small" data-action="reorder-conjuntos">↕️ Ordem dos conjuntos</button>
+         <button class="btn btn-small" data-action="new-especial">Novo culto especial</button>
+         <button class="btn btn-small" data-action="copy-prev-week">Copiar escala da semana anterior</button>
+         <button class="btn btn-small" data-action="notify-team">Avisar equipe</button>
+         <button class="btn btn-small" data-action="reorder-conjuntos">Ordem dos conjuntos</button>
        </div>`
     : '';
 
@@ -261,12 +281,12 @@ function render() {
       return `
         <div class="conjunto-area" style="--cor:${esc(conjunto.cor)}">
           <div class="conjunto-head">
-            <div class="icone">${esc(conjunto.icone)}</div>
+            <span class="dot" aria-hidden="true"></span>
             <h4>${esc(conjunto.nome)}</h4>
             <span class="count">${louvores.length} no repertório</span>
           </div>
           ${louvores.length ? louvores.map((l, i) => louvorHTML({ louvorId: l.id }, conjunto, i, null)).join('') : '<p class="empty" style="padding:10px">Nenhum louvor ainda.</p>'}
-          ${editMode ? `<button class="btn btn-small" style="margin-top:10px" data-action="new-louvor" data-conjunto="${conjunto.id}">+ Novo louvor</button>` : ''}
+          ${editMode ? `<div class="add-row"><button class="btn btn-small" data-action="new-louvor" data-conjunto="${conjunto.id}">+ Novo louvor</button></div>` : ''}
         </div>`;
     })
     .join('');
@@ -274,27 +294,27 @@ function render() {
   app.innerHTML = `
     ${heroHTML}
     <section id="semana">
-      <h2 class="section-title">🗓️ Escalas da semana</h2>
+      <h2 class="section-title">Escalas da semana</h2>
       <div class="chips" aria-label="Ordem dos conjuntos">${ordemChips}</div>
       <div class="weeknav">
-        <button class="btn btn-small" data-action="week-prev" aria-label="Semana anterior">←</button>
+        <button class="btn btn-small" data-action="week-prev" aria-label="Semana anterior">${ICON.chevronLeft}</button>
         <div class="label">${semanaLabel}<small>${fmtCurta(toISODate(weekStart))} a ${fmtCurta(toISODate(weekEnd))}</small></div>
-        <button class="btn btn-small" data-action="week-next" aria-label="Próxima semana">→</button>
+        <button class="btn btn-small" data-action="week-next" aria-label="Próxima semana">${ICON.chevronRight}</button>
       </div>
       ${weekOffset !== 0 ? '<div class="toolbar"><button class="btn btn-small" data-action="week-today">Voltar para esta semana</button></div>' : ''}
       ${editToolbar}
       ${cultos.map(cultoCardHTML).join('') || '<p class="empty">Nenhum culto nesta semana.</p>'}
     </section>
     <section id="repertorio">
-      <h2 class="section-title">🎼 Repertório</h2>
+      <h2 class="section-title">Repertório</h2>
       <div class="card">${repertorio}</div>
     </section>
     <section id="avisos">
-      <h2 class="section-title">🔔 Notificações</h2>
+      <h2 class="section-title">Notificações</h2>
       <div class="card" id="pushCard">${pushCardHTML()}</div>
     </section>`;
 
-  $('#editToggle').textContent = editMode ? '✓ Concluir edição' : '✏️ Editar';
+  $('#editToggle').textContent = editMode ? 'Concluir' : 'Editar';
 }
 
 // ---------- Modal ----------
@@ -313,7 +333,7 @@ function closeModal() {
 
 function louvorFormHTML(louvor, conjuntoId) {
   const opcoes = conjuntosOrdenados()
-    .map((c) => `<option value="${c.id}" ${c.id === (louvor?.conjuntoId || conjuntoId) ? 'selected' : ''}>${esc(c.icone)} ${esc(c.nome)}</option>`)
+    .map((c) => `<option value="${c.id}" ${c.id === (louvor?.conjuntoId || conjuntoId) ? 'selected' : ''}>${esc(c.nome)}</option>`)
     .join('');
   return `
     <h3>${louvor ? 'Editar louvor' : 'Novo louvor'}</h3>
@@ -530,10 +550,10 @@ document.addEventListener('click', async (e) => {
     const lista = conjuntosOrdenados()
       .map((c, i) => `
         <div class="pick-item" style="cursor:default">
-          <span>${esc(c.icone)} ${esc(c.nome)}</span>
+          <span>${esc(c.nome)}</span>
           <span class="edit-tools">
-            <button class="iconbtn" data-reorder="up" data-id="${c.id}" ${i === 0 ? 'disabled' : ''}>↑</button>
-            <button class="iconbtn" data-reorder="down" data-id="${c.id}" ${i === state.conjuntos.length - 1 ? 'disabled' : ''}>↓</button>
+            <button class="iconbtn" data-reorder="up" data-id="${c.id}" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>${ICON.chevronUp}</button>
+            <button class="iconbtn" data-reorder="down" data-id="${c.id}" aria-label="Descer" ${i === state.conjuntos.length - 1 ? 'disabled' : ''}>${ICON.chevronDown}</button>
           </span>
         </div>`)
       .join('');
@@ -556,11 +576,11 @@ document.addEventListener('click', async (e) => {
   if (action === 'notify-team') {
     btn.disabled = true;
     const ok = await save({
-      title: '🎵 Escala de louvores atualizada',
+      title: 'Escala de louvores atualizada',
       body: 'A escala dos próximos cultos foi atualizada. Toque para ver.',
     });
     btn.disabled = false;
-    if (ok) toast('Equipe avisada! 📣');
+    if (ok) toast('Equipe avisada.');
   }
 });
 
@@ -577,6 +597,121 @@ $('#editToggle').addEventListener('click', () => {
   }
 });
 
+
+// ---------- Compartilhar o app ----------
+const APP_URL = 'https://painel-de-louvores.vercel.app';
+
+function mensagemCompartilhar() {
+  const prox = state ? proximoCulto() : null;
+  const linhas = [
+    'Olá! Este é o Painel de Louvores da igreja: as escalas dos cultos por conjunto, com o tom de cada louvor, link do YouTube e a cifra.',
+  ];
+  if (prox) linhas.push(`Próximo culto: ${prox.titulo}, ${fmtData(prox.data)}.`);
+  linhas.push(`É só abrir e, se quiser, adicionar à tela inicial para usar como aplicativo: ${APP_URL}`);
+  return linhas.join('\n\n');
+}
+
+function normalizarWhatsapp(valor) {
+  let digitos = String(valor || '').replace(/\D/g, '');
+  if (digitos.startsWith('0')) digitos = digitos.replace(/^0+/, '');
+  if (digitos.length === 10 || digitos.length === 11) digitos = '55' + digitos;
+  return digitos;
+}
+
+function abrirShare() {
+  const temContatos = 'contacts' in navigator && 'ContactsManager' in window;
+  openModal(`
+    <h3>Compartilhar o app</h3>
+    <p class="share-note">Envie o Painel de Louvores para alguém da equipe pelo WhatsApp. A mensagem já vai pronta, com o link do aplicativo.</p>
+    ${temContatos
+      ? `<button class="btn btn-block" id="pickContact" type="button">${ICON.contact}Escolher contato do aparelho</button>
+         <div class="share-or">ou digite o número</div>`
+      : ''}
+    <form id="shareForm">
+      <div class="field">
+        <label for="sharePhone">Número do WhatsApp (com DDD)</label>
+        <input id="sharePhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+               placeholder="(13) 99999-9999" />
+      </div>
+      <p class="share-contact-name" id="shareContactName" hidden></p>
+      <div class="field">
+        <label for="shareMessage">Mensagem</label>
+        <textarea id="shareMessage" name="message">${esc(mensagemCompartilhar())}</textarea>
+      </div>
+      <button class="btn btn-whatsapp" type="submit">${ICON.whatsapp}Enviar pelo WhatsApp</button>
+    </form>
+    <div class="share-alt">
+      ${navigator.share ? `<button class="btn" id="shareNative" type="button">${ICON.share}Outros apps</button>` : ''}
+      <button class="btn" id="shareCopy" type="button">${ICON.copy}Copiar link</button>
+    </div>
+    ${temContatos ? '' : '<p class="share-note" style="margin:14px 0 0">Neste aparelho não dá para escolher da agenda, então é só digitar o número com DDD.</p>'}
+  `);
+
+  const phoneInput = $('#sharePhone');
+  const nameEl = $('#shareContactName');
+
+  const pickBtn = $('#pickContact');
+  if (pickBtn) {
+    pickBtn.onclick = async () => {
+      try {
+        const contatos = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+        const contato = contatos && contatos[0];
+        if (!contato) return;
+        const tel = (contato.tel && contato.tel[0]) || '';
+        if (tel) phoneInput.value = tel;
+        const nome = (contato.name && contato.name[0]) || '';
+        if (nome) {
+          nameEl.innerHTML = `Contato escolhido: <strong>${esc(nome)}</strong>`;
+          nameEl.hidden = false;
+        }
+        if (!tel) toast('Esse contato não tem telefone cadastrado.');
+      } catch {
+        // pessoa cancelou a escolha; não faz nada
+      }
+    };
+  }
+
+  $('#shareForm').onsubmit = (e) => {
+    e.preventDefault();
+    const numero = normalizarWhatsapp(phoneInput.value);
+    if (numero.length < 12 || numero.length > 13) {
+      toast('Confira o número: precisa ter DDD e o número completo.');
+      phoneInput.focus();
+      return;
+    }
+    const texto = encodeURIComponent($('#shareMessage').value.trim() || mensagemCompartilhar());
+    window.open(`https://wa.me/${numero}?text=${texto}`, '_blank', 'noopener');
+    closeModal();
+  };
+
+  const nativeBtn = $('#shareNative');
+  if (nativeBtn) {
+    nativeBtn.onclick = async () => {
+      try {
+        await navigator.share({
+          title: 'Painel de Louvores',
+          text: $('#shareMessage').value.trim(),
+          url: APP_URL,
+        });
+        closeModal();
+      } catch {
+        // compartilhamento cancelado
+      }
+    };
+  }
+
+  $('#shareCopy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(APP_URL);
+      toast('Link copiado.');
+    } catch {
+      toast(APP_URL);
+    }
+  };
+}
+
+$('#shareToggle').addEventListener('click', abrirShare);
+
 // ---------- Notificações push ----------
 const pushSuportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -588,11 +723,11 @@ function pushCardHTML() {
   }
   const perm = Notification.permission;
   const installBtn = deferredInstall
-    ? '<button class="btn btn-primary" id="installBtn">📲 Instalar app</button>'
+    ? '<button class="btn btn-primary" id="installBtn">Instalar app</button>'
     : '';
   if (perm === 'granted') {
     return `
-      <p class="notice">✅ <strong>Notificações ativadas neste aparelho.</strong> Você será avisado quando a escala for atualizada.</p>
+      <p class="notice"><strong>Notificações ativadas neste aparelho.</strong> Você será avisado quando a escala for atualizada.</p>
       <div class="toolbar" style="margin:14px 0 0">
         <button class="btn btn-small" id="testPush">Enviar teste para este aparelho</button>
         <button class="btn btn-small btn-danger" id="disablePush">Desativar</button>
@@ -600,13 +735,13 @@ function pushCardHTML() {
       </div>`;
   }
   if (perm === 'denied') {
-    return `<p class="notice">🚫 As notificações estão <strong>bloqueadas</strong> nas configurações do navegador para este site. Libere nas configurações do aparelho/navegador e volte aqui.</p>
+    return `<p class="notice">As notificações estão <strong>bloqueadas</strong> nas configurações do navegador para este site. Libere nas configurações do aparelho/navegador e volte aqui.</p>
       <div class="toolbar" style="margin:14px 0 0">${installBtn}</div>`;
   }
   return `
     <p class="notice">Ative para receber um aviso no celular quando a <strong>escala de louvores</strong> for atualizada.${ehIOS() && !instalado() ? '<br>No iPhone, primeiro adicione o app à <strong>Tela de Início</strong> e abra por lá.' : ''}</p>
     <div class="toolbar" style="margin:14px 0 0">
-      <button class="btn btn-primary" id="enablePush">🔔 Ativar notificações</button>
+      <button class="btn btn-primary" id="enablePush">Ativar notificações</button>
       ${installBtn}
     </div>`;
 }
@@ -645,7 +780,7 @@ async function ativarPush() {
     });
     if (!res.ok) throw new Error('subscribe');
     render();
-    toast('Notificações ativadas! 🔔');
+    toast('Notificações ativadas.');
   } catch (err) {
     console.error(err);
     toast('Não consegui ativar as notificações.');
@@ -683,13 +818,13 @@ async function testarPush() {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
-        title: '🎵 Painel de Louvores',
+        title: 'Painel de Louvores',
         body: 'Teste de notificação — está funcionando!',
         endpoint: sub.endpoint,
       }),
     });
     const data = await res.json();
-    toast(data.sent ? 'Teste enviado! Veja a notificação. 🔔' : 'O teste não foi entregue.');
+    toast(data.sent ? 'Teste enviado. Veja a notificação.' : 'O teste não foi entregue.');
   } catch {
     toast('Não consegui enviar o teste.');
   }
